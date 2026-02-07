@@ -2,6 +2,7 @@ package com.mail_service.mail_service.entity;
 
 import lombok.Getter;
 import lombok.Setter;
+
 import java.util.Date;
 
 import org.springframework.data.neo4j.core.schema.Id;
@@ -13,7 +14,7 @@ import org.springframework.data.neo4j.core.schema.Node;
 public class SubscriptionEntity {
     @Id
     private String id;
-    private Integer count;
+    private Integer mailsLeft;
     private Boolean active;
     private Date issueDate;
     private Date expiryDate;
@@ -22,6 +23,7 @@ public class SubscriptionEntity {
     private String updatedBy;
     private Date updatedAt;
     private String subscriptionCode;
-    private String subscriptionType;
+    private CategoryEntity category;
+    private PaymentEntity payment;
 
 }
