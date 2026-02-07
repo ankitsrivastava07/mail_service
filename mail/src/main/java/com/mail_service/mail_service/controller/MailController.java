@@ -28,7 +28,8 @@ public class MailController {
     private FileProcessingService fileProcessingService;
 
     @PostMapping(value = "/send", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> sendMail(@ModelAttribute MailDto mailDto) throws IOException {
+    public ResponseEntity<?> sendMail(@ModelAttribute MailDto mailDto, @RequestHeader("userId") String userId,
+                                      @RequestHeader("subscriptionCode") String subscriptionCodd) throws IOException {
 
         List<Map<String, String>> filePath = fileProcessingService.processFile(mailDto.getAttachments());
         CompletableFuture.runAsync(() -> {

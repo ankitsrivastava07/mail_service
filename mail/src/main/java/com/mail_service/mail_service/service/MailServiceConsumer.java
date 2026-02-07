@@ -40,7 +40,6 @@ public class MailServiceConsumer {
 
     @KafkaListener(topics = "b2c-mail-service", groupId = "user-mail-service-group")
     public void consume(String payload) throws JsonProcessingException {
-
         ObjectMapper mapper = new ObjectMapper();
         MailDto mailDto = mapper.readValue(payload, MailDto.class);
 

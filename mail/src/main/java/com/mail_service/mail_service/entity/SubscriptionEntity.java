@@ -14,7 +14,8 @@ import org.springframework.data.neo4j.core.schema.Node;
 public class SubscriptionEntity {
     @Id
     private String id;
-    private Integer mailsLeft;
+    private String userId;
+    private Integer mailsLeftCount;
     private Boolean active;
     private Date issueDate;
     private Date expiryDate;
